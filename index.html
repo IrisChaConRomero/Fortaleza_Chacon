@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Fortaleza Chacón" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Fortaleza Chacón · Caballeros, Arqueros y Dragones | Iris Chacón</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Funnel+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Iconos vectoriales de moneda de oro y dragón épico -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <radialGradient id="goldGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fef9c3"/>
+          <stop offset="50%" stop-color="#facc15"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </radialGradient>
+        <symbol id="i-coin" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="14.5" fill="#713f12"/>
+          <circle cx="16" cy="16" r="13" fill="url(#goldGrad)" stroke="#fef08a" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="9.5" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="2 1.5"/>
+          <ellipse cx="11.5" cy="10.5" rx="3.5" ry="2" fill="#ffffff" opacity="0.55" transform="rotate(-30 11.5 10.5)"/>
+          <text x="16" y="21" text-anchor="middle" font-size="13.5" font-weight="900" fill="#713f12" font-family="system-ui">$</text>
+        </symbol>
+        <symbol id="i-dragon" viewBox="0 0 64 64">
+          <path d="M22 24L4 6l8 22-8 6 20 6z" fill="#ff7a00" stroke="#7c2d12" stroke-width="2"/>
+          <path d="M42 24L60 6l-8 22 8 6-20 6z" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
+          <path d="M20 20h24l6 14-18 22-18-22z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+          <path d="M21 20l-6-13 11 9zm22 0l6-13-11 9z" fill="#facc15" stroke="#78350f" stroke-width="1.5"/>
+          <circle cx="26" cy="30" r="2.8" fill="#fef08a"/><circle cx="38" cy="30" r="2.8" fill="#fef08a"/>
+          <path d="M26 42l6 5 6-5" stroke="#fef08a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-castle" viewBox="0 0 32 32">
+          <path d="M4 12h4v-4h4v4h8v-4h4v4h4v16H4z" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="12" y="18" width="8" height="10" rx="4" fill="#451a03" stroke="#facc15" stroke-width="1.5"/>
+          <polygon points="16,2 22,7 16,10" fill="#ff4000"/>
+          <line x1="16" y1="2" x2="16" y2="12" stroke="#facc15" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="i-sword" viewBox="0 0 32 32">
+          <path d="M6 26l14-14 4-8-8 4L2 22z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M26 26L12 12 8 4l8 4 14 14z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="7" cy="25" r="2.5" fill="#facc15"/><circle cx="25" cy="25" r="2.5" fill="#facc15"/>
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 32 32">
+          <polygon points="16,2 20,11 30,12 22,19 24,29 16,24 8,29 10,19 2,12 12,11" fill="url(#goldGrad)" stroke="#713f12" stroke-width="1.6"/>
+        </symbol>
+        <symbol id="i-trophy" viewBox="0 0 32 32">
+          <path d="M8 5h16v8a8 8 0 0 1-16 0z" fill="url(#goldGrad)" stroke="#713f12" stroke-width="1.6"/>
+          <path d="M8 7H4v4a4 4 0 0 0 4 4M24 7h4v4a4 4 0 0 1-4 4" fill="none" stroke="#facc15" stroke-width="2"/>
+          <rect x="13" y="21" width="6" height="5" fill="#ca8a04"/><rect x="10" y="26" width="12" height="3" rx="1" fill="#713f12"/>
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 32 32">
+          <path d="M6 5h20v11c0 7-10 12-10 12S6 23 6 16z" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+          <path d="M16 7v18M8 14h16" stroke="#dc2626" stroke-width="2.6"/>
+        </symbol>
+        <symbol id="i-bow" viewBox="0 0 32 32">
+          <path d="M10 4c10 7 10 17 0 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="10" y1="5" x2="10" y2="27" stroke="#f8fafc" stroke-width="1.3"/>
+          <line x1="6" y1="16" x2="26" y2="16" stroke="#fef08a" stroke-width="2"/>
+          <polygon points="29,16 23,12 23,20" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+        </symbol>
+        <symbol id="i-ice" viewBox="0 0 32 32">
+          <polygon points="16,2 20,10 29,12 22,18 25,28 16,23 7,28 10,18 3,12 12,10" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.6"/>
+          <polygon points="16,5 19,12 26,16 19,20 16,27 13,20 6,16 13,12" fill="#38bdf8"/>
+          <polygon points="16,9 18,14 23,16 18,18 16,23 14,18 9,16 14,14" fill="#e0f2fe"/>
+        </symbol>
+        <symbol id="i-fire" viewBox="0 0 32 32">
+          <path d="M16 2c5 6 11 10 11 18a11 11 0 0 1-22 0c0-5 3-10 7-13 0 4 2 5 4 5-1-3 0-7 0-10z" fill="#dc2626" stroke="#fef08a" stroke-width="1.4"/>
+          <path d="M16 9c3 4 7 7 7 12a7 7 0 0 1-14 0c0-3 2-6 4-8 0 2 1.5 3 3 3-0.5-2 0-5 0-7z" fill="#ff7a00"/>
+          <path d="M16 16c2 2.5 4 4 4 6.5a4 4 0 0 1-8 0c0-2 1.5-4 4-6.5z" fill="#fef08a"/>
+        </symbol>
+        <symbol id="i-barrier" viewBox="0 0 32 32">
+          <path d="M5 5h22v11c0 8.5-11 13.5-11 13.5S5 24.5 5 16z" fill="#0369a1" stroke="#fef08a" stroke-width="2"/>
+          <path d="M9 9h14v7c0 5.5-7 9-7 9S9 21.5 9 16z" fill="#38bdf8"/>
+          <path d="M16 9v16M9 15h14" stroke="#fef08a" stroke-width="2.2"/>
+        </symbol>
+        <symbol id="i-gem" viewBox="0 0 32 32">
+          <polygon points="9,5 23,5 29,13 16,28 3,13" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/>
+          <polyline points="3,13 29,13 16,28 9,5 23,5 16,28" fill="none" stroke="#bae6fd" stroke-width="1.2"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="app">
+      <header class="hud">
+        <div class="hud-top">
+          <div>
+            <h1>
+              <svg class="hud-ico" aria-hidden="true"><use href="#i-shield"/></svg> Forta<span>leza</span> Chacón
+              <svg class="dragon-title-ico" aria-hidden="true"><use href="#i-dragon"/></svg>
+            </h1>
+            <p class="sub">
+              Defiende tu castillo en 3 carriles, gana <svg class="coin-ico"><use href="#i-coin"/></svg> monedas de oro por cada orco y lanza hechizos.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat stat-coins" id="coins-box">
+              <small><svg class="coin-ico"><use href="#i-coin"/></svg> Monedas</small>
+              <strong id="coins-val">2</strong>
+            </div>
+            <div class="stat"><small><svg class="hud-ico"><use href="#i-castle"/></svg> Castillo</small><strong id="hp-val">100%</strong></div>
+            <div class="stat"><small><svg class="hud-ico"><use href="#i-sword"/></svg> Oleada</small><strong id="wave-val">1</strong></div>
+            <div class="stat"><small><svg class="hud-ico"><use href="#i-star"/></svg> Puntos</small><strong id="score-val">0</strong></div>
+            <div class="stat"><small><svg class="hud-ico"><use href="#i-trophy"/></svg> Récord</small><strong id="best-val">0</strong></div>
+            <button id="mute-btn" class="stat mute-btn" type="button" aria-label="Silenciar o activar audio">
+              <small>Audio</small>
+              <strong id="mute-ico">🔊</strong>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <div class="main-col">
+          <main class="arena-wrap">
+            <div class="board-powers" id="board-powers" aria-label="Poderes cargados en el tablero">
+              <button class="power-btn" id="pwr-slow" data-power="slow" type="button" disabled>
+                <svg class="hud-ico"><use href="#i-ice"/></svg> Hielo <span class="pwr-badge" id="cnt-slow">0</span>
+              </button>
+              <button class="power-btn" id="pwr-firestorm" data-power="firestorm" type="button" disabled>
+                <svg class="hud-ico"><use href="#i-fire"/></svg> Fuego <span class="pwr-badge" id="cnt-firestorm">0</span>
+              </button>
+              <button class="power-btn" id="pwr-ready" data-power="ready" type="button" disabled>
+                <svg class="hud-ico"><use href="#i-gem"/></svg> Furia <span class="pwr-badge" id="cnt-ready">0</span>
+              </button>
+            </div>
+            <canvas id="arena" width="780" height="390" aria-label="Tablero de juego de 3 carriles"></canvas>
+            <div class="overlay" id="overlay">
+              <h2 id="overlay-title">
+                🛡️ Defiende la Fortaleza <svg class="dragon-title-ico"><use href="#i-dragon"/></svg>
+              </h2>
+              <p id="overlay-desc">
+                Elige tu tropa abajo y toca cualquier carril (o pulsa <strong>1, 2, 3</strong>). ¡Cada orco derrotado suelta <strong>1</strong> <svg class="coin-ico"><use href="#i-coin"/></svg>!
+              </p>
+              <button id="start-btn" class="btn-pixel" type="button">Iniciar Batalla</button>
+            </div>
+          </main>
+
+          <section class="controls" aria-label="Barra interactiva de unidades">
+            <div class="unit-grid">
+              <button class="unit-btn active" data-unit="knight" type="button">
+                <div class="unit-head">
+                  <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 72'%3E%3Cellipse cx='39' cy='41' rx='21' ry='11.5' fill='%23e2e8f0' stroke='%231e293b' stroke-width='2'/%3E%3Cpath d='M22 37h30l-3 13H25z' fill='%23dc2626' stroke='%23facc15' stroke-width='2'/%3E%3Cpath d='M50 35l13-15 8 4-4 13-12 4z' fill='%23f8fafc' stroke='%231e293b' stroke-width='2'/%3E%3Crect x='29' y='19' width='17' height='18' rx='4' fill='%23cbd5e1' stroke='%230f172a' stroke-width='2'/%3E%3Crect x='30' y='6' width='15' height='14' rx='5' fill='%23f8fafc' stroke='%230f172a' stroke-width='2'/%3E%3Cpath d='M29 7c2-6 11-7 15-1z' fill='%23ff4000'/%3E%3Cpath d='M20 22h13v15l-6.5 5-6.5-5z' fill='%23facc15' stroke='%230f172a' stroke-width='2'/%3E%3Cpath d='M26.5 24v14M22 29h9' stroke='%23dc2626' stroke-width='2.4'/%3E%3Cline x1='37' y1='27' x2='82' y2='19' stroke='%2378350f' stroke-width='3.5'/%3E%3Cpolygon points='89,18 76,13 77,24' fill='%23f8fafc' stroke='%230f172a' stroke-width='1.3'/%3E%3C/svg%3E" alt="Caballero con lanza" class="u-img" />
+                  <div>
+                    <strong><svg class="hud-ico"><use href="#i-shield"/></svg> Caballero</strong>
+                    <small>Vida útil: 120 · Daño: 24</small>
+                  </div>
+                </div>
+                <div class="unit-cd-bar"><div class="unit-cd-fill" id="cd-knight"></div></div>
+                <span class="unit-status" id="st-knight">⚡ ¡LISTO PARA USAR!</span>
+              </button>
+
+              <button class="unit-btn" data-unit="archer" type="button">
+                <div class="unit-head">
+                  <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect x='16' y='17' width='8' height='22' rx='2.5' fill='%2378350f' transform='rotate(-18 20 26)'/%3E%3Cpath d='M20 26c0-10 6-18 14-18s13 8 13 18v29H20z' fill='%2316a34a' stroke='%23052e16' stroke-width='2.2'/%3E%3Ccircle cx='35' cy='24' r='7.5' fill='%23fed7aa'/%3E%3Cpath d='M23 20l12-12 11 12z' fill='%2314532d' stroke='%23052e16' stroke-width='1.5'/%3E%3Cpath d='M46 11c14 14 14 33 0 47' fill='none' stroke='%23f59e0b' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='36' y1='35' x2='65' y2='35' stroke='%23fef08a' stroke-width='2.6'/%3E%3Cpolygon points='70,35 61,30 61,40' fill='%23f8fafc' stroke='%230f172a' stroke-width='1.2'/%3E%3C/svg%3E" alt="Arquero" class="u-img" />
+                  <div>
+                    <strong><svg class="hud-ico"><use href="#i-bow"/></svg> Arquero</strong>
+                    <small>Vida útil: 65 · Daño: 20</small>
+                  </div>
+                </div>
+                <div class="unit-cd-bar"><div class="unit-cd-fill" id="cd-archer"></div></div>
+                <span class="unit-status" id="st-archer">⚡ ¡LISTO PARA USAR!</span>
+              </button>
+
+              <button class="unit-btn" data-unit="dragon" type="button">
+                <div class="unit-head">
+                  <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 68'%3E%3Cpath d='M36 28L10 6l7 22-10 4 21 7z' fill='%23ff7a00' stroke='%237c2d12' stroke-width='2'/%3E%3Cpath d='M44 26L65 5l-4 19 10 4-17 7z' fill='%23ea580c' stroke='%237c2d12' stroke-width='2'/%3E%3Cpath d='M8 46c9 5 18 3 25-4l17 2c5 6-6 13-19 11-9-1-16-4-23-9z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='2'/%3E%3Cpath d='M42 22h19l9 6-6 8H44z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='2'/%3E%3Cpath d='M45 22l-5-11 10 8zm8 0l-2-11 7 9z' fill='%23facc15'/%3E%3Cpath d='M68 30l12-4-5 7z' fill='%23ffbf00'/%3E%3C/svg%3E" alt="Dragón de fuego" class="u-img" />
+                  <div>
+                    <strong><svg class="dragon-ico"><use href="#i-dragon"/></svg> Dragón</strong>
+                    <small>Vida útil: 190 · Daño: 42</small>
+                  </div>
+                </div>
+                <div class="unit-cd-bar"><div class="unit-cd-fill" id="cd-dragon"></div></div>
+                <span class="unit-status" id="st-dragon">⚡ ¡LISTO PARA USAR!</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-col">
+          <section class="slot-card" aria-label="Tragaperras de Poderes">
+            <div class="slot-leds" aria-hidden="true"></div>
+            <div class="slot-marquee" aria-label="Información de tirada">
+              <div class="slot-marquee-track">
+                <ul class="slot-marquee-list">
+                  <li><svg class="coin-ico"><use href="#i-coin"/></svg> INSERTE MONEDA</li>
+                  <li><svg class="coin-ico"><use href="#i-coin"/></svg> INSERTE MONEDA</li>
+                  <li><svg class="coin-ico"><use href="#i-coin"/></svg> INSERTE MONEDA</li>
+                </ul>
+                <ul class="slot-marquee-list" aria-hidden="true">
+                  <li><svg class="coin-ico"><use href="#i-coin"/></svg> INSERTE MONEDA</li>
+                  <li><svg class="coin-ico"><use href="#i-coin"/></svg> INSERTE MONEDA</li>
+                  <li><svg class="coin-ico"><use href="#i-coin"/></svg> INSERTE MONEDA</li>
+                </ul>
+              </div>
+            </div>
+            <h2><svg class="hud-ico"><use href="#i-gem"/></svg> Tragaperras de la Fortuna</h2>
+            <p id="hut-msg" class="slot-msg">Empiezas con 2 monedas. ¡Mata orcos para conseguir más y ganar hechizos de 5s!</p>
+            <div class="slot-machine">
+              <div class="reels">
+                <div class="reel" id="reel-0"><svg class="reel-ico"><use href="#i-ice"/></svg></div>
+                <div class="reel" id="reel-1"><svg class="reel-ico"><use href="#i-fire"/></svg></div>
+                <div class="reel" id="reel-2"><svg class="reel-ico"><use href="#i-gem"/></svg></div>
+              </div>
+              <button id="hut-btn" class="btn-pixel slot-btn" type="button">
+                Tirar (2 <svg class="coin-ico"><use href="#i-coin"/></svg>)
+              </button>
+            </div>
+          </section>
+
+          <section class="rules-card" aria-label="Reglas del juego">
+            <h2>Cómo jugar &amp; Reglas</h2>
+            <div class="rules-stack">
+              <div class="rule">
+                <strong>1. Tropas y Barra de Carga</strong>
+                <p>Elige Caballero, Arquero o Dragón según su vida útil y daño. Cuando su barra se ilumine, ¡ya puedes usarlo! Toca un carril o pulsa <code>1</code>, <code>2</code>, <code>3</code>.</p>
+              </div>
+              <div class="rule">
+                <strong>2. Monedas de Oro <svg class="coin-ico"><use href="#i-coin"/></svg></strong>
+                <p>Cada orco eliminado suelta <strong>+1 <svg class="coin-ico"><use href="#i-coin"/></svg></strong> dorada que vuela a tu marcador.</p>
+              </div>
+              <div class="rule">
+                <strong>3. Hechizos de 5 Segundos</strong>
+                <p><svg class="hud-ico"><use href="#i-fire"/></svg> <strong>Fuego</strong> quema 5s, <svg class="hud-ico"><use href="#i-ice"/></svg> <strong>Hielo</strong> congela 5s y <svg class="hud-ico"><use href="#i-gem"/></svg> <strong>Furia</strong> activa un poder de 5s que retiene a los orcos sin poder moverse.</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
