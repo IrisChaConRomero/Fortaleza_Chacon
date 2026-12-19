@@ -78,4 +78,21 @@ describe('Ember Knights engine', () => {
     stepGame(state, 0.2, () => 0.5);
     expect(state.allies).toHaveLength(0);
   });
+
+  it('progressively drains orc HP during 5s fire and ice powers', () => {
+    const state = createInitialState();
+    spawnEnemy(state, 0);
+    state.enemies[0].hp = 100;
+    state.powers.slow = 1;
+    state.powers.firestorm = 1;
+
+    activatePower(state, 'slow');
+    stepGame(state, 1.0, () => 0.5);
+    expect(state.enemies[0].hp).toBeCloseTo(88, 1);
+
+    activatePower(state, 'firestorm');
+    const hpBeforeFire = state.enemies[0].hp;
+    stepGame(state, 1.0, () => 0.5);
+    expect(state.enemies[0].hp).toBeLessThan(hpBeforeFire);
+  });
 });

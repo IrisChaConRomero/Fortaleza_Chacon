@@ -188,6 +188,21 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-act
 .unit-head strong { display: block; font-size: 0.92rem; line-height: 1.15; }
 .u-img { width: 50px; height: 50px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35)); }
 .unit-btn small { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.82; display: block; margin-top: 0.12rem; }
+.unit-dmg {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: 7px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fef08a;
+  background: #050505;
+  border: 1px solid #facc15;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.85), 0 0 14px rgba(255, 64, 0, 0.6);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.35);
+}
 .unit-cd-bar { height: 11px; background: rgba(120, 110, 95, 0.28); border: 1.5px solid currentColor; border-radius: 999px; overflow: hidden; position: relative; }
 .unit-cd-fill { height: 100%; width: 100%; background: var(--grad); transition: width 0.08s linear; }
 .unit-status { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: #16a34a; letter-spacing: 0.03em; transition: transform 0.2s ease; }
@@ -207,7 +222,7 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-act
   background: #050505;
   border: 1px solid #facc15;
 }
-@keyframes readyPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.88; transform: scale(1.04); } }
+@keyframes readyPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
 .unit-btn.cooling .unit-status { color: #ef4444; }
 
 .pill {

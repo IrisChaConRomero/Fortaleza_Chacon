@@ -85,12 +85,19 @@ interface CastleExplosion {
   life: number;
 }
 
+interface OrcSkull {
+  x: number;
+  y: number;
+  life: number;
+}
+
 let projectiles: Projectile[] = [];
 let popups: FloatingText[] = [];
 let flyingCoins: FlyingCoin[] = [];
 let sweeps: PowerSweep[] = [];
 let ghosts: DeathGhost[] = [];
 let explosions: CastleExplosion[] = [];
+let skulls: OrcSkull[] = [];
 const prevTimers = new Map<number, number>();
 const prevEnemyHp = new Map<number, number>();
 const hitFlashes = new Map<number, number>();
@@ -188,6 +195,7 @@ startBtn.addEventListener('click', () => {
   sweeps = [];
   ghosts = [];
   explosions = [];
+  skulls = [];
   prevTimers.clear();
   prevEnemyHp.clear();
   hitFlashes.clear();
@@ -707,26 +715,67 @@ function draw(now: number) {
     ctx.restore();
   }
 
-  // Explosión con fuego cuando un orco impacta el castillo bueno
-  for (const ex of explosions) {
-    const t = 1 - ex.life / 0.75;
-    const rad = 18 + t * 44;
+  // Calavera cuando muere un orco
+  for (const sk of skulls) {
+    const alpha = Math.max(0, sk.life / 1.15);
     ctx.save();
-    ctx.globalAlpha = Math.max(0, ex.life / 0.75);
-    const grad = ctx.createRadialGradient(ex.x, ex.y, 2, ex.x, ex.y, rad);
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = '#ef4444';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(sk.x, sk.y - 4, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(sk.x - 6, sk.y + 2, 12, 7);
+    ctx.fillStyle = '#09090b';
+    ctx.beginPath();
+    ctx.arc(sk.x - 3.5, sk.y - 4, 2.3, 0, Math.PI * 2);
+    ctx.arc(sk.x + 3.5, sk.y - 4, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(sk.x - 1.5, sk.y + 1);
+    ctx.lineTo(sk.x + 1.5, sk.y + 1);
+    ctx.lineTo(sk.x, sk.y - 1.5);
+    ctx.fill();
+    ctx.fillRect(sk.x - 3.5, sk.y + 4.5, 1.5, 3);
+    ctx.fillRect(sk.x - 0.5, sk.y + 4.5, 1.5, 3);
+    ctx.fillRect(sk.x + 2.5, sk.y + 4.5, 1.5, 3);
+    ctx.restore();
+  }
+
+  // Explosión lenta y cargada de fuego cuando un orco impacta el castillo bueno
+  for (const ex of explosions) {
+    const total = 1.85;
+    const t = 1 - ex.life / total;
+    const rad = 24 + t * 68;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, ex.life / total + 0.15));
+    const grad = ctx.createRadialGradient(ex.x, ex.y, 4, ex.x, ex.y, rad);
     grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.25, '#fef08a');
-    grad.addColorStop(0.6, '#ff4000');
+    grad.addColorStop(0.22, '#fef08a');
+    grad.addColorStop(0.55, '#ff4000');
+    grad.addColorStop(0.85, 'rgba(185, 28, 28, 0.7)');
     grad.addColorStop(1, 'rgba(220, 38, 38, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(ex.x, ex.y, rad, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#ffbf00';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.arc(ex.x, ex.y, rad * 0.85, 0, Math.PI * 2);
+    ctx.arc(ex.x, ex.y, rad * 0.82, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(ex.x, ex.y, rad * 0.55, 0, Math.PI * 2);
+    ctx.stroke();
+    for (let f = 0; f < 8; f++) {
+      const ang = (f / 8) * Math.PI * 2 + now * 0.004;
+      const fx = ex.x + Math.cos(ang) * (10 + t * 34);
+      const fy = ex.y + Math.sin(ang) * (10 + t * 30);
+      drawFire(fx, fy, now + f * 40, f % 2 === 0 ? '#ff4000' : '#ff7a00', 1.35);
+    }
     ctx.restore();
   }
 
@@ -778,14 +827,14 @@ function loop(now: number) {
     }
   }
 
-  // Explosión con fuego cuando un orco golpea el castillo bueno
+  // Explosión lenta con mucho fuego cuando un orco golpea el castillo bueno
   if (state.castleHp < prevCastleHp) {
     sound.playFire();
     const attacker = enemySnapshot.find((e) => e.x <= 7.5) ?? { lane: 1 as Lane };
     explosions.push({
       x: 56,
       y: attacker.lane * (canvas.height / 3) + canvas.height / 6,
-      life: 0.75,
+      life: 1.85,
     });
   }
 
@@ -808,6 +857,13 @@ function loop(now: number) {
     const aliveIds = new Set(state.enemies.map((e) => e.id));
     const fallen = enemySnapshot.filter((e) => !aliveIds.has(e.id) && e.x > 7);
     const source = fallen[0] ?? { x: 50, lane: 1 as Lane };
+    for (const f of fallen) {
+      skulls.push({
+        x: (f.x / 100) * canvas.width,
+        y: f.lane * (canvas.height / 3) + canvas.height / 6,
+        life: 1.15,
+      });
+    }
     flyingCoins.push({
       x: (source.x / 100) * canvas.width,
       y: source.lane * (canvas.height / 3) + canvas.height / 6,
@@ -887,6 +943,12 @@ function loop(now: number) {
     ex.life -= dt;
   }
   explosions = explosions.filter((ex) => ex.life > 0);
+
+  for (const sk of skulls) {
+    sk.life -= dt;
+    sk.y -= dt * 28;
+  }
+  skulls = skulls.filter((sk) => sk.life > 0);
 
   draw(now);
 

@@ -103,7 +103,7 @@ export function createInitialState(): GameState {
     wave: 1,
     elapsed: 0,
     spawnTimer: 0.9,
-    selectedUnit: 'knight',
+    selectedUnit: 'archer',
     unitCooldowns: { knight: 0, archer: 0, dragon: 0 },
     powers: { slow: 0, firestorm: 0, ready: 0 },
     slowTimer: 0,
@@ -199,7 +199,12 @@ export function stepGame(state: GameState, dt: number, randomFn: () => number = 
 
   if (state.burnTimer > 0) {
     for (const enemy of state.enemies) {
-      enemy.hp -= 14 * dt;
+      enemy.hp -= 16 * dt;
+    }
+  }
+  if (state.slowTimer > 0) {
+    for (const enemy of state.enemies) {
+      enemy.hp -= 12 * dt;
     }
   }
 
