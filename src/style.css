@@ -459,42 +459,55 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-act
     flex: 1;
     min-height: 0;
     display: flex;
-    flex-direction: column;
-    gap: 0.16rem;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.22rem;
+    padding: 0 0.16rem;
+    position: relative;
   }
   .arena-wrap {
+    order: 2;
     flex: 1;
+    min-width: 0;
     min-height: 0;
+    position: relative;
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    border-radius: 0;
-    border-left: 0;
-    border-right: 0;
+    border-radius: 10px;
+    border: 1.5px solid var(--ink);
     box-shadow: none;
     background: #09090b;
+    overflow: hidden;
   }
   .board-powers {
     order: 2;
     flex-shrink: 0;
-    width: 78px;
+    width: 90px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: stretch;
     align-items: stretch;
-    padding: 0.25rem 0.22rem;
-    gap: 0.35rem;
+    padding: 0.24rem;
+    gap: 0.26rem;
     border-bottom: 0;
-    border-left: 1px solid rgba(255, 191, 0, 0.22);
+    border-left: 1px solid rgba(255, 191, 0, 0.28);
   }
   .power-btn {
+    flex: 1;
+    min-height: 0;
     flex-direction: column;
     justify-content: center;
-    padding: 0.34rem 0.2rem;
-    font-size: 0.64rem;
-    gap: 0.16rem;
-    border-radius: 10px;
+    align-items: center;
+    padding: 0.28rem 0.2rem;
+    font-size: 0.78rem;
+    gap: 0.2rem;
+    border-radius: 12px;
     text-align: center;
+  }
+  .power-btn .hud-ico {
+    width: 1.85em;
+    height: 1.85em;
   }
 
   .canvas-stage {
@@ -523,13 +536,29 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-act
     touch-action: none;
   }
 
-  .controls { flex-shrink: 0; padding: 0 0.22rem; }
-  .unit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.22rem; }
+  .controls {
+    order: 1;
+    flex-shrink: 0;
+    width: 108px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .unit-grid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    width: 100%;
+  }
   .unit-btn {
+    flex: 1;
     min-width: 0;
-    padding: 0.22rem 0.22rem;
-    border-radius: 8px;
-    gap: 0.12rem;
+    min-height: 0;
+    justify-content: center;
+    padding: 0.2rem 0.26rem;
+    border-radius: 9px;
+    gap: 0.14rem;
     box-shadow: 1.5px 1.5px 0 var(--ink);
   }
   .unit-head { flex-direction: row; align-items: center; text-align: left; gap: 0.22rem; }
