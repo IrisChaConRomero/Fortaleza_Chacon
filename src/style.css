@@ -488,6 +488,7 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-act
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0 24px;
     background: #09090b;
     overflow: hidden;
     touch-action: none;
@@ -548,38 +549,6 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-act
   .overlay h2.game-over-title { font-size: 2.1rem; }
   .overlay p { font-size: 0.8rem; }
   .btn-pixel { padding: 0.58rem 1.15rem; font-size: 0.88rem; }
-}
-
-/* Solo pantalla pequeña cerrada del iPhone Duo (sin tocar la pantalla abierta) */
-@media (max-width: 520px) {
-  .hud { padding: 0.42rem 0.48rem; }
-  .hud-top { flex-direction: column; align-items: center; gap: 0.32rem; text-align: center; }
-  h1 { font-size: 1.24rem; }
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.28rem; width: 100%; }
-  .stat { padding: 0.28rem 0.2rem; border-radius: 7px; }
-  .stat small { font-size: 0.66rem; gap: 0.16rem; margin-bottom: 0.08rem; }
-  .stat strong { font-size: 1.04rem; }
-  .stat-coins strong { font-size: 1.14rem; }
-  .board-powers { padding: 0.3rem 0.38rem; gap: 0.32rem; }
-  .power-btn { padding: 0.3rem 0.62rem; font-size: 0.8rem; gap: 0.28rem; }
-  canvas { width: 100%; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 780 / 390; }
-  .controls { padding: 0 0.32rem; }
-  .unit-grid { gap: 0.3rem; }
-  .unit-btn { padding: 0.4rem 0.26rem; border-radius: 10px; gap: 0.22rem; }
-  .unit-head { flex-direction: column; align-items: center; text-align: center; gap: 0.16rem; }
-  .u-img { width: 34px; height: 34px; }
-  .unit-head strong { font-size: 0.78rem; }
-  .unit-btn small { font-size: 0.58rem; line-height: 1.15; }
-  .unit-cd-bar { height: 7px; }
-  .unit-status { font-size: 0.6rem; }
-  .unit-btn.ready-alert .unit-status { font-size: 0.64rem; padding: 0.12rem 0.16rem; }
-  .slot-card { padding: 0.42rem 0.45rem; gap: 0.26rem; }
-  .slot-marquee { padding: 0.18rem 0; }
-  .slot-marquee-list li { font-size: 0.66rem; }
-  .reels { padding: 0.26rem; gap: 0.3rem; border-radius: 10px; }
-  .reel { height: 46px; border-radius: 8px; }
-  .reel-ico { width: 30px; height: 30px; }
-  .slot-btn { padding: 0.72rem 0.9rem; font-size: 0.88rem; }
 }
 @media (max-width: 600px) {
   .unit-grid { grid-template-columns: 1fr; }
