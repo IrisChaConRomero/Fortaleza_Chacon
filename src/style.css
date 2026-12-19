@@ -488,14 +488,14 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-act
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 24px;
+    padding: 0;
     background: #09090b;
     overflow: hidden;
     touch-action: none;
   }
   canvas {
     width: auto;
-    height: 100%;
+    height: auto;
     max-width: 100%;
     max-height: 100%;
     aspect-ratio: 780 / 390;
