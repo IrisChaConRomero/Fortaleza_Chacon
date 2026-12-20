@@ -33,6 +33,9 @@ const scoreVal = document.getElementById('score-val') as HTMLElement;
 const bestVal = document.getElementById('best-val') as HTMLElement;
 const muteBtn = document.getElementById('mute-btn') as HTMLButtonElement;
 const muteIco = document.getElementById('mute-ico') as HTMLElement;
+const pauseBtn = document.getElementById('pause-btn') as HTMLButtonElement;
+const pauseIco = document.getElementById('pause-ico') as HTMLElement;
+const pauseLbl = document.getElementById('pause-lbl') as HTMLElement;
 const hutBtn = document.getElementById('hut-btn') as HTMLButtonElement;
 const hutMsg = document.getElementById('hut-msg') as HTMLElement;
 const reels = [
@@ -124,6 +127,7 @@ bestVal.textContent = String(bestScore);
 
 let state: GameState = createInitialState();
 let running = false;
+let paused = false;
 let lastTime = 0;
 
 if ('serviceWorker' in navigator) {
@@ -136,6 +140,30 @@ muteBtn.addEventListener('click', () => {
   const muted = sound.toggleMute();
   muteIco.textContent = muted ? '🔇' : '🔊';
 });
+
+function togglePause() {
+  if (!running || state.gameOver) return;
+  paused = !paused;
+  sound.playPause();
+  pauseBtn.classList.toggle('is-paused', paused);
+  pauseIco.textContent = paused ? '▶️' : '⏸️';
+  pauseLbl.textContent = paused ? 'Seguir' : 'Pausa';
+  if (paused) {
+    sound.stopMusic();
+    overlayTitle.classList.remove('game-over-title');
+    overlayTitle.textContent = '⏸️ PAUSA';
+    overlayDesc.textContent = 'Pulsa Reanudar para continuar la batalla.';
+    startBtn.textContent = 'Reanudar';
+    overlay.classList.remove('hidden');
+  } else {
+    overlay.classList.add('hidden');
+    sound.startMusic();
+    lastTime = performance.now();
+    requestAnimationFrame(loop);
+  }
+}
+
+pauseBtn.addEventListener('click', togglePause);
 
 document.querySelectorAll<HTMLButtonElement>('.unit-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -173,18 +201,26 @@ function laneFromClientY(clientY: number): Lane {
 }
 
 canvas.addEventListener('pointerdown', (e) => {
-  if (!running) return;
-  summonUnit(state, laneFromClientY(e.clientY));
+  if (!running || paused) return;
+  if (summonUnit(state, laneFromClientY(e.clientY))) sound.playUnitSummon();
 });
 
 window.addEventListener('keydown', (e) => {
-  if (!running) return;
-  if (e.key === '1') summonUnit(state, 0);
-  if (e.key === '2') summonUnit(state, 1);
-  if (e.key === '3') summonUnit(state, 2);
+  if (e.key === 'p' || e.key === 'P') {
+    togglePause();
+    return;
+  }
+  if (!running || paused) return;
+  if (e.key === '1' && summonUnit(state, 0)) sound.playUnitSummon();
+  if (e.key === '2' && summonUnit(state, 1)) sound.playUnitSummon();
+  if (e.key === '3' && summonUnit(state, 2)) sound.playUnitSummon();
 });
 
 startBtn.addEventListener('click', () => {
+  if (paused) {
+    togglePause();
+    return;
+  }
   overlayTitle.classList.remove('game-over-title');
   const chosen = state.selectedUnit;
   state = createInitialState();
@@ -200,6 +236,10 @@ startBtn.addEventListener('click', () => {
   prevEnemyHp.clear();
   hitFlashes.clear();
   slotSpinning = false;
+  paused = false;
+  pauseBtn.classList.remove('is-paused');
+  pauseIco.textContent = '⏸️';
+  pauseLbl.textContent = 'Pausa';
   running = true;
   lastTime = performance.now();
   sound.startMusic();
@@ -826,6 +866,7 @@ function draw(now: number) {
 }
 
 function loop(now: number) {
+  if (!running || paused) return;
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
@@ -851,6 +892,7 @@ function loop(now: number) {
 
   // Explosión lenta con mucho fuego cuando un orco golpea el castillo bueno
   if (state.castleHp < prevCastleHp) {
+    sound.playCastleHit();
     sound.playFire();
     const attacker = enemySnapshot.find((e) => e.x <= 7.5) ?? { lane: 1 as Lane };
     explosions.push({

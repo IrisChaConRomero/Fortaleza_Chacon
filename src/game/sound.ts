@@ -82,17 +82,18 @@ class SoundEngine {
   }
 
   public playCoin() {
-    // Sonido agudo, brillante y elevado de moneda de oro
-    this.tone(1318.5, 0.1, 'sine', 0.12, 1567.9);
-    this.tone(1760, 0.18, 'sine', 0.13, 2093, 0.07);
+    // Sonido agudo, brillante y potente de moneda de oro (triple destello arcade)
+    this.tone(1318.5, 0.12, 'sine', 0.19, 1567.9);
+    this.tone(1760, 0.16, 'triangle', 0.2, 2093, 0.06);
+    this.tone(2349.3, 0.22, 'sine', 0.16, 2637, 0.12);
   }
 
   public playOrcDeath() {
-    // Gruñido / golpe retro de muerte de orco + tintineo de moneda
+    // Efecto extra de impacto/crujido + gruñido grave + moneda de oro alta
     const ctx = this.ensureCtx();
     if (ctx) {
       const now = ctx.currentTime;
-      const bufSize = Math.floor(ctx.sampleRate * 0.18);
+      const bufSize = Math.floor(ctx.sampleRate * 0.22);
       const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufSize; i++) {
@@ -102,19 +103,38 @@ class SoundEngine {
       noise.buffer = buffer;
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(620, now);
-      filter.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+      filter.frequency.setValueAtTime(720, now);
+      filter.frequency.exponentialRampToValueAtTime(120, now + 0.22);
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
       noise.start(now);
     }
-    this.tone(210, 0.22, 'sawtooth', 0.15, 48);
-    this.tone(135, 0.24, 'square', 0.1, 36, 0.02);
+    this.tone(220, 0.2, 'sawtooth', 0.16, 48);
+    this.tone(135, 0.24, 'square', 0.12, 34, 0.02);
+    this.tone(95, 0.16, 'triangle', 0.18, 38, 0.05);
     window.setTimeout(() => this.playCoin(), 110);
+  }
+
+  public playCastleHit() {
+    // Explosión grave + alarma breve cuando un orco golpea el castillo aliado
+    this.tone(110, 0.38, 'sawtooth', 0.2, 32);
+    this.tone(75, 0.42, 'triangle', 0.22, 28, 0.02);
+    this.tone(392, 0.12, 'square', 0.1, 293.7, 0.08);
+    this.tone(293.7, 0.18, 'square', 0.1, 196, 0.18);
+  }
+
+  public playUnitSummon() {
+    this.tone(520, 0.08, 'triangle', 0.1, 780);
+    this.tone(780, 0.1, 'sine', 0.08, 1040, 0.04);
+  }
+
+  public playPause() {
+    this.tone(660, 0.08, 'square', 0.07, 440);
+    this.tone(440, 0.1, 'square', 0.07, 330, 0.06);
   }
 
   public playArrow() {

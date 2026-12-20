@@ -92,6 +92,9 @@
 
     <div id="app">
       <header class="hud">
+        <button id="mute-btn" class="mute-corner" type="button" aria-label="Silenciar o activar audio">
+          <span id="mute-ico">🔊</span>
+        </button>
         <div class="hud-top">
           <div>
             <h1>
@@ -109,11 +112,11 @@
             </div>
             <div class="stat"><small><svg class="hud-ico"><use href="#i-castle"/></svg> Castillo</small><strong id="hp-val">100%</strong></div>
             <div class="stat"><small><svg class="hud-ico"><use href="#i-sword"/></svg> Oleada</small><strong id="wave-val">1</strong></div>
-            <div class="stat"><small><svg class="hud-ico"><use href="#i-star"/></svg> Puntos</small><strong id="score-val">0</strong></div>
             <div class="stat"><small><svg class="hud-ico"><use href="#i-trophy"/></svg> Récord</small><strong id="best-val">0</strong></div>
-            <button id="mute-btn" class="stat mute-btn" type="button" aria-label="Silenciar o activar audio">
-              <small>Audio</small>
-              <strong id="mute-ico">🔊</strong>
+            <div class="stat"><small><svg class="hud-ico"><use href="#i-star"/></svg> Puntos</small><strong id="score-val">0</strong></div>
+            <button id="pause-btn" class="stat pause-btn" type="button" aria-label="Pausar o reanudar partida">
+              <small id="pause-lbl">Pausa</small>
+              <strong id="pause-ico">⏸️</strong>
             </button>
           </div>
         </div>
