@@ -279,6 +279,7 @@ hutBtn.addEventListener('click', () => {
     setTimeout(() => {
       reels[idx].classList.remove('spinning');
       reels[idx].innerHTML = iconSvg(finalReels[idx]);
+      sound.playSlotStop(idx);
       if (idx === 2) {
         clearInterval(spinInterval);
         slotSpinning = false;

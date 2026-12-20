@@ -100,11 +100,9 @@ class SoundEngine {
   }
 
   public playCoin(delay = 0) {
-    // Sonido arcade muy potente, brillante y adictivo de moneda de oro (sin setTimeout)
-    this.tone(987.77, 0.09, 'square', 0.24, 1046.5, delay);
-    this.tone(1318.51, 0.16, 'square', 0.28, 1396.9, delay + 0.055);
-    this.tone(1975.53, 0.22, 'triangle', 0.3, 2093.0, delay + 0.1);
-    this.tone(2637.02, 0.28, 'sine', 0.26, 2793.8, delay + 0.14);
+    // Sonido clásico y equilibrado de moneda de oro (nítido sin saturar)
+    this.tone(1318.51, 0.1, 'sine', 0.14, 1567.98, delay);
+    this.tone(1760, 0.18, 'triangle', 0.15, 2093.0, delay + 0.065);
   }
 
   public playOrcDeath() {
@@ -166,17 +164,28 @@ class SoundEngine {
   }
 
   public playSlotTick() {
-    this.tone(720, 0.04, 'square', 0.04, 880);
+    // Giro mecánico clásico de rodillo de tragaperras (suave pero adictivo)
+    this.tone(280, 0.035, 'triangle', 0.07, 160);
+    this.tone(760, 0.045, 'square', 0.075, 980, 0.01);
+  }
+
+  public playSlotStop(index: number) {
+    const pitch = 440 + index * 110;
+    this.tone(pitch, 0.07, 'triangle', 0.11, pitch * 0.72);
+    this.tone(pitch * 1.5, 0.08, 'sine', 0.07, undefined, 0.02);
   }
 
   public playSlotWin() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-      this.tone(f, 0.18, 'triangle', 0.1, undefined, i * 0.08);
+    // Fanfarria equilibrada de premio de tragaperras
+    [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+      this.tone(f, 0.22, 'triangle', 0.14, undefined, i * 0.07);
+      this.tone(f * 2, 0.14, 'sine', 0.06, undefined, i * 0.07 + 0.02);
     });
   }
 
   public playSlotMiss() {
-    this.tone(260, 0.16, 'sawtooth', 0.06, 150);
+    this.tone(280, 0.14, 'triangle', 0.09, 190);
+    this.tone(210, 0.18, 'sawtooth', 0.07, 135, 0.08);
   }
 
   private noiseSweep(duration: number, startFreq: number, endFreq: number, type: BiquadFilterType, gainVal: number, q = 1.8) {
