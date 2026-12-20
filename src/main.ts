@@ -128,6 +128,11 @@ let running = false;
 let paused = false;
 let lastTime = 0;
 
+// Desbloqueo automático de audio en iOS Safari/PWA al primer toque
+['pointerdown', 'touchstart', 'click'].forEach((ev) => {
+  document.addEventListener(ev, () => sound.unlock(), { once: false, passive: true });
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});

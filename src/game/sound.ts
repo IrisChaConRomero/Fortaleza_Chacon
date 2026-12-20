@@ -16,6 +16,24 @@ class SoundEngine {
     return this.ctx;
   }
 
+  public unlock() {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    // Pequeño pulso silencioso para desbloquear el altavoz en iOS PWA
+    try {
+      const b = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = b;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      // ignorar
+    }
+  }
+
   public toggleMute(): boolean {
     this.muted = !this.muted;
     if (this.muted) this.stopMusic();
@@ -81,75 +99,39 @@ class SoundEngine {
     }
   }
 
-  public playCoin() {
-    // Sonido agudo, brillante y potente de moneda de oro (triple destello arcade)
-    this.tone(1318.5, 0.12, 'sine', 0.19, 1567.9);
-    this.tone(1760, 0.16, 'triangle', 0.2, 2093, 0.06);
-    this.tone(2349.3, 0.22, 'sine', 0.16, 2637, 0.12);
+  public playCoin(delay = 0) {
+    // Sonido arcade muy potente, brillante y adictivo de moneda de oro (sin setTimeout)
+    this.tone(987.77, 0.09, 'square', 0.24, 1046.5, delay);
+    this.tone(1318.51, 0.16, 'square', 0.28, 1396.9, delay + 0.055);
+    this.tone(1975.53, 0.22, 'triangle', 0.3, 2093.0, delay + 0.1);
+    this.tone(2637.02, 0.28, 'sine', 0.26, 2793.8, delay + 0.14);
   }
 
   public playOrcDeath() {
-    // Grito de muerte claro, potente y dramático (sin bandpass que apague el volumen) + moneda después
+    // Grito de muerte claro (sin bandpass ni setTimeout) + moneda potente encadenada en Web Audio
     const ctx = this.ensureCtx();
     if (ctx) {
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
-
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(640, now);
-      osc.frequency.exponentialRampToValueAtTime(320, now + 0.14);
-      osc.frequency.exponentialRampToValueAtTime(105, now + 0.42);
-
-      lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(24, now);
-      lfoGain.gain.setValueAtTime(30, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(osc.frequency);
-
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1800, now);
-      filter.frequency.exponentialRampToValueAtTime(420, now + 0.42);
-
+      filter.frequency.setValueAtTime(2200, now);
+      filter.frequency.exponentialRampToValueAtTime(520, now + 0.28);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.28, now + 0.025);
-      gain.gain.setValueAtTime(0.22, now + 0.18);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
-
+      gain.gain.linearRampToValueAtTime(0.32, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
-      lfo.start(now);
       osc.start(now);
-      lfo.stop(now + 0.48);
-      osc.stop(now + 0.48);
-
-      // Segunda voz grave de aliento rasposo
-      const bufSize = Math.floor(ctx.sampleRate * 0.3);
-      const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
-      }
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-      const nFilter = ctx.createBiquadFilter();
-      nFilter.type = 'lowpass';
-      nFilter.frequency.setValueAtTime(1400, now);
-      nFilter.frequency.exponentialRampToValueAtTime(320, now + 0.3);
-      const nGain = ctx.createGain();
-      nGain.gain.setValueAtTime(0.22, now);
-      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      noise.connect(nFilter);
-      nFilter.connect(nGain);
-      nGain.connect(ctx.destination);
-      noise.start(now);
+      osc.stop(now + 0.32);
     }
-    this.tone(420, 0.36, 'square', 0.16, 78, 0.01);
-    window.setTimeout(() => this.playCoin(), 380);
+    this.tone(440, 0.24, 'square', 0.18, 92, 0.01);
+    this.playCoin(0.24);
   }
 
   public playCastleHit() {
