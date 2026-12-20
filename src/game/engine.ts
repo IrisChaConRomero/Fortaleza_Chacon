@@ -154,16 +154,16 @@ export function spinSlotMachine(state: GameState, randomFn: () => number = Math.
   state.coins -= SLOT_COST;
 
   const roll = randomFn();
-  // 55% sin premio y 45% repartido equitativamente (15% cada poder)
-  if (roll < 0.15) {
+  // 69% premio repartido equitativamente (23% cada poder) y 31% sin premio
+  if (roll < 0.23) {
     state.powers.slow += 1;
     return 'slow';
   }
-  if (roll < 0.30) {
+  if (roll < 0.46) {
     state.powers.firestorm += 1;
     return 'firestorm';
   }
-  if (roll < 0.45) {
+  if (roll < 0.69) {
     state.powers.ready += 1;
     return 'ready';
   }
