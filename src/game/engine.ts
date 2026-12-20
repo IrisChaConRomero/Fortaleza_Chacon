@@ -17,7 +17,7 @@ export const UNIT_SPECS: Record<UnitKind, UnitSpec> = {
     label: 'Caballero',
     hp: 120,
     damage: 24,
-    speed: 11,
+    speed: 7.5,
     range: 7,
     cooldown: 4.5,
   },
