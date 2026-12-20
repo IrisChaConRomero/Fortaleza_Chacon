@@ -419,11 +419,33 @@ function draw(now: number) {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
 
-  const terror = ctx.createRadialGradient(W - 40, H * 0.5, 20, W - 40, H * 0.5, 230);
-  terror.addColorStop(0, 'rgba(185, 28, 28, 0.34)');
+  const terror = ctx.createRadialGradient(W - 40, H * 0.5, 20, W - 40, H * 0.5, 240);
+  terror.addColorStop(0, 'rgba(220, 38, 38, 0.4)');
   terror.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = terror;
-  ctx.fillRect(W - 280, 0, 280, H);
+  ctx.fillRect(W - 290, 0, 290, H);
+
+  // Rayos de sol cálidos desde el castillo aliado (contraste 16-bit)
+  ctx.save();
+  const sun = ctx.createLinearGradient(0, 0, W * 0.48, H * 0.85);
+  sun.addColorStop(0, 'rgba(254, 240, 138, 0.16)');
+  sun.addColorStop(1, 'rgba(254, 240, 138, 0)');
+  ctx.fillStyle = sun;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(150, 0);
+  ctx.lineTo(340, H);
+  ctx.lineTo(110, H);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(190, 0);
+  ctx.lineTo(290, 0);
+  ctx.lineTo(440, H);
+  ctx.lineTo(350, H);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
 
   ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
   ctx.beginPath();

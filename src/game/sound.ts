@@ -88,8 +88,33 @@ class SoundEngine {
   }
 
   public playOrcDeath() {
-    this.tone(170, 0.16, 'sawtooth', 0.08, 65);
-    this.playCoin();
+    // Gruñido / golpe retro de muerte de orco + tintineo de moneda
+    const ctx = this.ensureCtx();
+    if (ctx) {
+      const now = ctx.currentTime;
+      const bufSize = Math.floor(ctx.sampleRate * 0.18);
+      const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(620, now);
+      filter.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+    }
+    this.tone(210, 0.22, 'sawtooth', 0.15, 48);
+    this.tone(135, 0.24, 'square', 0.1, 36, 0.02);
+    window.setTimeout(() => this.playCoin(), 110);
   }
 
   public playArrow() {
