@@ -89,11 +89,10 @@ class SoundEngine {
   }
 
   public playOrcDeath() {
-    // Grito de muerte dramático descendente con vibrato + moneda de oro alta
+    // Grito de muerte claro, potente y dramático (sin bandpass que apague el volumen) + moneda después
     const ctx = this.ensureCtx();
     if (ctx) {
       const now = ctx.currentTime;
-      // Voz principal del grito (caída rápida de tono con vibrato)
       const osc = ctx.createOscillator();
       const lfo = ctx.createOscillator();
       const lfoGain = ctx.createGain();
@@ -101,35 +100,35 @@ class SoundEngine {
       const gain = ctx.createGain();
 
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(290, now + 0.14);
-      osc.frequency.exponentialRampToValueAtTime(92, now + 0.42);
+      osc.frequency.setValueAtTime(640, now);
+      osc.frequency.exponentialRampToValueAtTime(320, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(105, now + 0.42);
 
       lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(28, now);
-      lfoGain.gain.setValueAtTime(22, now);
+      lfo.frequency.setValueAtTime(24, now);
+      lfoGain.gain.setValueAtTime(30, now);
       lfo.connect(lfoGain);
       lfoGain.connect(osc.frequency);
 
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(950, now);
-      filter.frequency.exponentialRampToValueAtTime(320, now + 0.42);
-      filter.Q.setValueAtTime(2.6, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1800, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + 0.42);
 
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.26, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.025);
+      gain.gain.setValueAtTime(0.22, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
 
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
       lfo.start(now);
       osc.start(now);
-      lfo.stop(now + 0.46);
-      osc.stop(now + 0.46);
+      lfo.stop(now + 0.48);
+      osc.stop(now + 0.48);
 
-      // Aliento rasposo del grito
-      const bufSize = Math.floor(ctx.sampleRate * 0.34);
+      // Segunda voz grave de aliento rasposo
+      const bufSize = Math.floor(ctx.sampleRate * 0.3);
       const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufSize; i++) {
@@ -138,19 +137,19 @@ class SoundEngine {
       const noise = ctx.createBufferSource();
       noise.buffer = buffer;
       const nFilter = ctx.createBiquadFilter();
-      nFilter.type = 'bandpass';
-      nFilter.frequency.setValueAtTime(1100, now);
-      nFilter.frequency.exponentialRampToValueAtTime(260, now + 0.34);
+      nFilter.type = 'lowpass';
+      nFilter.frequency.setValueAtTime(1400, now);
+      nFilter.frequency.exponentialRampToValueAtTime(320, now + 0.3);
       const nGain = ctx.createGain();
-      nGain.gain.setValueAtTime(0.18, now);
-      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      nGain.gain.setValueAtTime(0.22, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
       noise.connect(nFilter);
       nFilter.connect(nGain);
       nGain.connect(ctx.destination);
       noise.start(now);
     }
-    this.tone(110, 0.28, 'triangle', 0.14, 42, 0.04);
-    window.setTimeout(() => this.playCoin(), 220);
+    this.tone(420, 0.36, 'square', 0.16, 78, 0.01);
+    window.setTimeout(() => this.playCoin(), 380);
   }
 
   public playCastleHit() {
