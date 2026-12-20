@@ -17,18 +17,18 @@ export const UNIT_SPECS: Record<UnitKind, UnitSpec> = {
     label: 'Caballero',
     hp: 120,
     damage: 24,
-    speed: 14,
+    speed: 11,
     range: 7,
-    cooldown: 2.2,
+    cooldown: 4.5,
   },
   archer: {
     kind: 'archer',
     label: 'Arquero',
     hp: 65,
     damage: 20,
-    speed: 11,
+    speed: 14,
     range: 34,
-    cooldown: 4.5,
+    cooldown: 2.2,
   },
   dragon: {
     kind: 'dragon',
@@ -154,15 +154,16 @@ export function spinSlotMachine(state: GameState, randomFn: () => number = Math.
   state.coins -= SLOT_COST;
 
   const roll = randomFn();
-  if (roll < 0.34) {
+  // 55% sin premio y 45% repartido equitativamente (15% cada poder)
+  if (roll < 0.15) {
     state.powers.slow += 1;
     return 'slow';
   }
-  if (roll < 0.58) {
+  if (roll < 0.30) {
     state.powers.firestorm += 1;
     return 'firestorm';
   }
-  if (roll < 0.78) {
+  if (roll < 0.45) {
     state.powers.ready += 1;
     return 'ready';
   }
