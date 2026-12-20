@@ -89,11 +89,47 @@ class SoundEngine {
   }
 
   public playOrcDeath() {
-    // Efecto extra de impacto/crujido + gruñido grave + moneda de oro alta
+    // Grito de muerte dramático descendente con vibrato + moneda de oro alta
     const ctx = this.ensureCtx();
     if (ctx) {
       const now = ctx.currentTime;
-      const bufSize = Math.floor(ctx.sampleRate * 0.22);
+      // Voz principal del grito (caída rápida de tono con vibrato)
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(290, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(92, now + 0.42);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(28, now);
+      lfoGain.gain.setValueAtTime(22, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(950, now);
+      filter.frequency.exponentialRampToValueAtTime(320, now + 0.42);
+      filter.Q.setValueAtTime(2.6, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.26, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      lfo.start(now);
+      osc.start(now);
+      lfo.stop(now + 0.46);
+      osc.stop(now + 0.46);
+
+      // Aliento rasposo del grito
+      const bufSize = Math.floor(ctx.sampleRate * 0.34);
       const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufSize; i++) {
@@ -101,22 +137,20 @@ class SoundEngine {
       }
       const noise = ctx.createBufferSource();
       noise.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(720, now);
-      filter.frequency.exponentialRampToValueAtTime(120, now + 0.22);
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.22, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
+      const nFilter = ctx.createBiquadFilter();
+      nFilter.type = 'bandpass';
+      nFilter.frequency.setValueAtTime(1100, now);
+      nFilter.frequency.exponentialRampToValueAtTime(260, now + 0.34);
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.18, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      noise.connect(nFilter);
+      nFilter.connect(nGain);
+      nGain.connect(ctx.destination);
       noise.start(now);
     }
-    this.tone(220, 0.2, 'sawtooth', 0.16, 48);
-    this.tone(135, 0.24, 'square', 0.12, 34, 0.02);
-    this.tone(95, 0.16, 'triangle', 0.18, 38, 0.05);
-    window.setTimeout(() => this.playCoin(), 110);
+    this.tone(110, 0.28, 'triangle', 0.14, 42, 0.04);
+    window.setTimeout(() => this.playCoin(), 220);
   }
 
   public playCastleHit() {
@@ -164,16 +198,54 @@ class SoundEngine {
     this.tone(260, 0.16, 'sawtooth', 0.06, 150);
   }
 
+  private noiseSweep(duration: number, startFreq: number, endFreq: number, type: BiquadFilterType, gainVal: number, q = 1.8) {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const bufSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.setValueAtTime(startFreq, now);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(80, endFreq), now + duration * 0.65);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(80, startFreq * 0.7), now + duration);
+    filter.Q.setValueAtTime(q, now);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(gainVal, now + 0.18);
+    gain.gain.setValueAtTime(gainVal * 0.85, now + duration * 0.72);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + duration + 0.05);
+  }
+
   public playPower(kind: 'slow' | 'firestorm' | 'ready') {
     if (kind === 'slow') {
-      this.tone(1200, 0.45, 'sine', 0.1, 420);
-      this.tone(1500, 0.4, 'triangle', 0.08, 600, 0.06);
+      // Ventisca helada continua + destellos de cristal mientras pasa la oleada de nieve (2.3s)
+      this.noiseSweep(2.3, 1900, 620, 'bandpass', 0.16, 2.8);
+      [1760, 1480, 1318, 1175, 1046, 1318, 1568, 1975].forEach((f, i) => {
+        this.tone(f, 0.34, 'sine', 0.09, f * 0.92, i * 0.24);
+      });
     } else if (kind === 'firestorm') {
-      this.tone(180, 0.5, 'sawtooth', 0.11, 55);
-      this.tone(360, 0.4, 'sawtooth', 0.08, 110, 0.05);
+      // Rugido continuo de fuego y crepitar mientras cruza la oleada de llamas (2.3s)
+      this.noiseSweep(2.3, 480, 1350, 'lowpass', 0.22, 1.4);
+      for (let i = 0; i < 9; i++) {
+        this.tone(110 + (i % 3) * 35, 0.32, 'sawtooth', 0.1, 58, i * 0.22);
+      }
     } else {
-      [440, 554.37, 659.25, 880].forEach((f, i) => {
-        this.tone(f, 0.22, 'triangle', 0.09, undefined, i * 0.06);
+      // Escudo / campo de fuerza arcano de Furia mientras retiene a los orcos (2.3s)
+      this.noiseSweep(2.2, 700, 1600, 'bandpass', 0.1, 4.5);
+      [220, 329.6, 440, 554.37, 659.25, 880, 659.25, 440].forEach((f, i) => {
+        this.tone(f, 0.35, 'triangle', 0.11, f * 1.03, i * 0.24);
       });
     }
   }

@@ -55,23 +55,22 @@ html, body {
 .mute-corner {
   position: absolute;
   top: 7px;
-  left: 7px;
+  right: 7px;
   z-index: 6;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   background: var(--black);
-  color: #fff;
-  border: 1.5px solid var(--amber);
-  border-radius: 7px;
-  font-size: 0.85rem;
-  line-height: 1;
+  color: #facc15;
+  border: 1.5px solid #facc15;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow: 1.5px 1.5px 0 var(--orange);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.4), 1.5px 1.5px 0 var(--orange);
   padding: 0;
 }
-.mute-corner:hover { border-color: #fef08a; }
+.mute-corner:hover { border-color: #fef08a; box-shadow: 0 0 14px rgba(250, 204, 21, 0.7), 1.5px 1.5px 0 var(--orange); }
+.bell-ico { width: 19px; height: 19px; display: block; filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.75)); }
 .pause-btn { border: 1px solid rgba(255, 255, 255, 0.15); cursor: pointer; }
 .pause-btn:hover { border-color: var(--amber); }
 .pause-btn.is-paused { border-color: #facc15; box-shadow: 0 0 12px rgba(250, 204, 21, 0.7), 2px 2px 0 var(--orange); }

@@ -138,7 +138,7 @@ if ('serviceWorker' in navigator) {
 
 muteBtn.addEventListener('click', () => {
   const muted = sound.toggleMute();
-  muteIco.textContent = muted ? '🔇' : '🔊';
+  muteIco.innerHTML = `<use href="#${muted ? 'i-bell-off' : 'i-bell'}"/>`;
 });
 
 function togglePause() {
