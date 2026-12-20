@@ -31,8 +31,6 @@ const hpVal = document.getElementById('hp-val') as HTMLElement;
 const waveVal = document.getElementById('wave-val') as HTMLElement;
 const scoreVal = document.getElementById('score-val') as HTMLElement;
 const bestVal = document.getElementById('best-val') as HTMLElement;
-const muteBtn = document.getElementById('mute-btn') as HTMLButtonElement;
-const muteIco = document.getElementById('mute-ico') as HTMLElement;
 const pauseBtn = document.getElementById('pause-btn') as HTMLButtonElement;
 const pauseIco = document.getElementById('pause-ico') as HTMLElement;
 const pauseLbl = document.getElementById('pause-lbl') as HTMLElement;
@@ -135,11 +133,6 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
-
-muteBtn.addEventListener('click', () => {
-  const muted = sound.toggleMute();
-  muteIco.innerHTML = `<use href="#${muted ? 'i-bell-off' : 'i-bell'}"/>`;
-});
 
 function togglePause() {
   if (!running || state.gameOver) return;
